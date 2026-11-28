@@ -1,3 +1,4 @@
+
 services:
   web:
     build: .
@@ -6,6 +7,11 @@ services:
       - "8000:8000"
     volumes:
       - .:/src
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
 
   db:
@@ -13,6 +19,8 @@ services:
     container_name: hypersakht-db
     env_file:
       - .env
+    ports:
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
     healthcheck:
@@ -38,8 +46,18 @@ services:
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     restart: unless-stopped
-
+  
+  
+  adminer:
+    image: docker.arvancloud.ir/library/adminer:latest
+    container_name: hypersakht-adminer
+    ports:
+      - "127.0.0.1:5050:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
 volumes:
   postgres_data:
   rabbitmq_data:
-
+  # pgadmin_data:

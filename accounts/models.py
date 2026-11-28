@@ -1,20 +1,25 @@
 from django.db import models
-from django.contrib.auth.models import AbstractBaseUser
+from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 
 from .managers import UserManager
-# Create your models here.
 
-class User(AbstractBaseUser):
+
+class User(AbstractBaseUser, PermissionsMixin):
+
     email = models.EmailField(
-        max_length= 250,
-        unique= True,
+        max_length=250,
+        unique=True,
     )
+
     phone_number = models.CharField(
         max_length=11,
-        unique=True
+        unique=True,
     )
-    full_name = models.CharField(max_length= 255)
+
+    full_name = models.CharField(max_length=255)
+
     is_active = models.BooleanField(default=True)
+
     is_admin = models.BooleanField(default=False)
 
     objects = UserManager()
@@ -26,10 +31,15 @@ class User(AbstractBaseUser):
     def is_staff(self):
         return self.is_admin
 
-    def has_module_perms(self, app_label):
-        return True
-    def has_madule_perm(self, app_label):
-        return True
+    def __str__(self):
+        return self.phone_number
 
 
-    
+class OtpCode(models.Model):
+    phone_number = models.CharField()
+    code = models.PositiveSmallIntegerField()
+    created = models.DateTimeField(auto_now=True)
+
+
+    def __str__(self):
+        return f'{self.phone_number} - {self.code} - {self.created}'
