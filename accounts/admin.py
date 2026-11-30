@@ -1,7 +1,8 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import User, OtpCode
-from .forms import UserCreationForm, UserChangeForm
+from .models.users import User
+from .models.otp import OtpCode
+from .forms.users import UserCreationForm, UserChangeForm
 from django.contrib.auth.models import Group
 
 # Register your models here.

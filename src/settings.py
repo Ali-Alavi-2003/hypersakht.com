@@ -25,8 +25,7 @@ SECRET_KEY = 'django-insecure-c%4#*txsffw^rq$1+s1oed6#ppo!$3qm*&(d&%flmnqi=g$ni1
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 # Application definition
 
@@ -149,3 +148,8 @@ STATICFILES_DIRS = [
 # auth user model
 
 AUTH_USER_MODEL = 'accounts.User'
+
+
+# Kavenegar Settings
+KAVENEGAR_API_KEY = os.environ.get("KAVENEGAR_API_KEY", "")
+KAVENEGAR_OTP_TEMPLATE = os.environ.get("KAVENEGAR_OTP_TEMPLATE", "")
