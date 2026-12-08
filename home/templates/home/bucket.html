@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Size</th>
+                <th>Download</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for object in objects %}
+                <tr>
+                    <th>
+                        {{forloop.counter}}
+                    </th>
+                    <th>
+                        {{object.Key}}
+                    </th>
+                    <th>
+                        {{object.Size | filesizeformat}}
+                    </th>
+                    <th>download</th>
+                    <th>delete</th>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock content %}

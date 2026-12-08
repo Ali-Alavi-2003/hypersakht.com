@@ -2,6 +2,7 @@ from django import forms
 from ..models.users import User
 from django.core.exceptions import ValidationError
 from django.contrib.auth.forms import ReadOnlyPasswordHashField
+from django.contrib.auth.password_validation import validate_password
 
 
 class UserCreationForm(forms.ModelForm):
@@ -33,3 +34,30 @@ class UserChangeForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ('email', 'phone_number', 'full_name', 'password', 'last_login')
+
+
+class UserLoginForm(forms.Form):
+    phone = forms.CharField(
+        max_length=11,
+        label='Phone Number'
+    )
+
+    password = forms.CharField(
+        widget=forms.PasswordInput,
+        label='Password'
+    )
+
+    def clean_phone(self):
+        phone = self.cleaned_data['phone'].strip()
+
+        if not phone.isdigit():
+            raise ValidationError(
+                'Phone must contain only digits.'
+            )
+
+        if len(phone) != 11:
+            raise ValidationError(
+                'Phone number must contain 11 digits.'
+            )
+
+        return phone

@@ -31,8 +31,10 @@ ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 
 APPS = [
+    'core.apps.CoreConfig',
     'home.apps.HomeConfig',
     'accounts.apps.AccountsConfig',
+    'products.apps.ProductsConfig',
 ]
 
 INSTALLED_APPS = [
@@ -42,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'storages',
     *APPS,
 ]
 
@@ -128,28 +131,51 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
-
-
-STATIC_URL = 'static/'
-STATICFILES_DIRS = [
-    BASE_DIR / 'static',
-]
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# ================================
 
 
 # auth user model
 
 AUTH_USER_MODEL = 'accounts.User'
-
+# ============================
 
 # Kavenegar Settings
 KAVENEGAR_API_KEY = os.environ.get("KAVENEGAR_API_KEY", "")
 KAVENEGAR_OTP_TEMPLATE = os.environ.get("KAVENEGAR_OTP_TEMPLATE", "")
+# ========================================
+
+# ARVAN CLOUD OBJECT STORAGES
+
+AWS_SERVICE_NAME = os.environ.get('AWS_SERVICE_NAME')
+AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
+AWS_S3_ENDPOINT_URL = os.environ.get('AWS_S3_ENDPOINT_URL')
+AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME')
+
+STORAGES = {
+    'default':{
+        'BACKEND': 'storages.backends.s3.S3Storage',
+        'OPTIONS': {
+            'access_key': AWS_ACCESS_KEY_ID,
+            'secret_key': AWS_SECRET_ACCESS_KEY,
+            'endpoint_url': AWS_S3_ENDPOINT_URL,
+            'bucket_name': AWS_STORAGE_BUCKET_NAME,
+            'file_overwrite': False,
+        }
+    },
+    'staticfiles':{
+        'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'
+    },
+}
+# ===================================

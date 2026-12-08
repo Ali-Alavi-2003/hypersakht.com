@@ -40,7 +40,7 @@ class UserRegisterForm(forms.Form):
         password = self.cleaned_data['password']
         validate_password(password)
         return password
-
+    
     
 class VerifyCodeForm(forms.Form):
     code = forms.IntegerField()
