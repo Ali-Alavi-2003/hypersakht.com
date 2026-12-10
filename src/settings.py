@@ -179,3 +179,21 @@ STORAGES = {
     },
 }
 # ===================================
+
+
+# rabbitmq broker
+
+from urllib.parse import quote
+
+RABBITMQ_USER = os.environ.get('RABBITMQ_DEFAULT_USER')
+RABBITMQ_PASSWORD = os.environ.get('RABBITMQ_DEFAULT_PASS')
+
+if not RABBITMQ_USER or not RABBITMQ_PASSWORD:
+    raise ValueError("RabbitMQ credentials are not configured.")
+
+CELERY_BROKER_URL = (
+    f"amqp://{quote(RABBITMQ_USER, safe='')}:"
+    f"{quote(RABBITMQ_PASSWORD, safe='')}"
+    "@rabbitmq:5672//"
+)
+# =======================================================

@@ -24,7 +24,7 @@
                         {{object.Size | filesizeformat}}
                     </th>
                     <th>download</th>
-                    <th>delete</th>
+                    <th><a href="{% url "home:delete_obj_bucket" object.Key %}">delete</a></th>
                 </tr>
             {% endfor %}
         </tbody>

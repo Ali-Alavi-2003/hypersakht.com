@@ -32,6 +32,7 @@ services:
       retries: 10
     restart: unless-stopped
 
+
   rabbitmq:
     image: rabbitmq:4-management
     container_name: hypersakht-rabbitmq
@@ -49,6 +50,21 @@ services:
       - rabbitmq_data:/var/lib/rabbitmq
     restart: unless-stopped
   
+  
+  celery:
+    build: .
+    container_name: hypersakht-celery
+    command: celery -A src.celery_conf:celery_app worker --loglevel=info
+    volumes:
+      - .:/src
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
   
   adminer:
     image: docker.arvancloud.ir/library/adminer:latest

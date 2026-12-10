@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.views import View
 from django.shortcuts import get_object_or_404
+from django.contrib import messages
 
 
 from products.models.products import Product
@@ -24,3 +25,10 @@ class BucketHomeView(View):
     def get(self, request):
         objects = tasks.get_all_bucket_objects()
         return render(request, self.template_name, {'objects': objects})
+
+
+class DeleteBucketObjectView(View):
+    def get(self, request, key):
+        tasks.delete_object_task.delay(key)
+        messages.success(request, 'your object will be deleted soon.')
+        return redirect('home:bucket')

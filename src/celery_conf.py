@@ -1,15 +1,16 @@
+
 import os
 from celery import Celery
 from datetime import timedelta
-
-
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'src.settings')
 
 celery_app = Celery('src')
 
+celery_app.config_from_object('django.conf:settings', namespace='CELERY')
+
 celery_app.autodiscover_tasks()
-celery_app.conf.broker_url = 'amqp://rabbitmq'
+
 celery_app.conf.result_backend = 'rpc://'
 celery_app.conf.task_serializer = 'json'
 celery_app.conf.result_serializer = 'json'
