@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h3>Delete Product</h3>
+
+    <p>Are you sure you want to delete "{{ product.name }}"?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="submit" value="Confirm Delete" class="btn btn-danger">
+    </form>
+
+    <a href="{{ product.get_absolute_url }}" class="btn btn-secondary">
+        Cancel
+    </a>
+{% endblock content %}

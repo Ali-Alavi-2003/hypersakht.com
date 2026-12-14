@@ -1,7 +1,12 @@
+
 {% extends "base.html" %}
 
 {% block content %}
-    <table class="table">
+
+<div class="container mt-4">
+
+    <table class="table table-striped">
+
         <thead>
             <tr>
                 <th>#</th>
@@ -11,22 +16,62 @@
                 <th>Delete</th>
             </tr>
         </thead>
+
         <tbody>
-            {% for object in objects %}
+
+            {% for item in objects %}
+
                 <tr>
-                    <th>
-                        {{forloop.counter}}
-                    </th>
-                    <th>
-                        {{object.Key}}
-                    </th>
-                    <th>
-                        {{object.Size | filesizeformat}}
-                    </th>
-                    <th>download</th>
-                    <th><a href="{% url "home:delete_obj_bucket" object.Key %}">delete</a></th>
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ item.Key }}</td>
+
+                    <td>{{ item.Size|filesizeformat }}</td>
+
+                    <td>
+                        {% if item.Key %}
+                            <a href="{% url 'home:download_obj_bucket' item.Key %}">
+                                Download
+                            </a>
+                        {% else %}
+                            Invalid key
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if item.Key %}
+                            <form method="post"
+                                  action="{% url 'home:delete_obj_bucket' item.Key %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+
+                            </form>
+                        {% else %}
+                            Invalid key
+                        {% endif %}
+                    </td>
+
                 </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No objects found.
+                    </td>
+                </tr>
+
             {% endfor %}
+
         </tbody>
+
     </table>
+
+</div>
+
 {% endblock content %}

@@ -1,9 +1,18 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h2>{{product.name}}</h2>
-    <small>{{product.created}}</small>
-    <p>{{product.price}} تومان</p>
-    <img src="{{product.image.url}}" alt="">
-    <p>{{product.description}}</p>
+    {% if request.user.is_authenticated and request.user.is_admin %}
+        <a href="{% url 'products:update_product' product.slug %}" class="btn btn-info">
+            Update
+        </a>
+        <a href="{% url 'products:delete_product' product.slug %}" class="btn btn-danger">
+            Delete
+        </a>
+    {% endif %}
+
+    <h2>{{ product.name }}</h2>
+    <small>{{ product.created }}</small>
+    <p>{{ product.price }} تومان</p>
+    <img src="{{ product.image.url }}" alt="">
+    <p>{{ product.description }}</p>
 {% endblock content %}

@@ -1,12 +1,11 @@
-from services.bucket import bucket
 from celery import shared_task
-
+from services.bucket import bucket
 
 
 def get_all_bucket_objects():
-    result = bucket.get_objects()
-    return result
+    return bucket.get_objects()
+
 
 @shared_task
 def delete_object_task(key):
-    bucket.delete_object(key)
+    return bucket.delete_object(key)
