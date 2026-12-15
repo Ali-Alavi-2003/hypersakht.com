@@ -1,6 +1,31 @@
+# Environment
 .env
+.env.*
+!.env.example
+
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# Django
 db.sqlite3
+db.sqlite3-journal
+*.log
+media/
+staticfiles/
+
+# Celery beat
+celerybeat-schedule*
+celerybeat.pid
+
+# Tests / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

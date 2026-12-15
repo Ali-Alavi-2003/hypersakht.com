@@ -3,6 +3,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 
 from ..models.users import User
+from accounts.models.otp import OtpCode
 
 
 class UserRegisterForm(forms.Form):
@@ -26,6 +27,8 @@ class UserRegisterForm(forms.Form):
             raise ValidationError('Phone must contain only digits.')
         if len(phone) != 11:
             raise ValidationError('Please enter your successfully Phone')
+
+        OtpCode.objects.filter(phone_number=phone).delete()
         return phone
 
 
