@@ -5,6 +5,7 @@ from django.http import StreamingHttpResponse
 from pathlib import PurePosixPath
 from urllib.parse import quote
 from django.shortcuts import get_object_or_404
+from services.custom_mixins import IsAdminUserMixin
 
 from services.bucket import bucket
 from . import tasks
@@ -21,7 +22,7 @@ class ProductDetailView(View):
         product = get_object_or_404(Product, slug=slug)
         return render(request, 'home/detail.html', {'product':product})
 
-class BucketHomeView(View):
+class BucketHomeView(IsAdminUserMixin, View):
 
     template_name = 'home/bucket.html'
 
@@ -36,7 +37,7 @@ class BucketHomeView(View):
         )
 
 
-class DeleteBucketObjectView(View):
+class DeleteBucketObjectView(IsAdminUserMixin, View):
 
     def post(self, request, key):
 
@@ -49,8 +50,7 @@ class DeleteBucketObjectView(View):
 
         return redirect('home:bucket')
 
-
-class DownloadBucketObjectView(View):
+class DownloadBucketObjectView(IsAdminUserMixin, View):
 
     def get(self, request, key):
 
