@@ -69,7 +69,7 @@ services:
   celery-beat:
     build: .
     container_name: hypersakht-celery-beat
-    command: celery -A src.celery_conf:celery_app beat --loglevel=info
+    command: celery -A src.celery_conf:celery_app beat --loglevel=info --schedule /tmp/celerybeat-schedule
     volumes:
       - .:/src
     env_file:
