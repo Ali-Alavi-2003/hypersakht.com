@@ -4,9 +4,8 @@ from django.urls import reverse
 
 
 class Product(BaseModel):
-    category = models.ForeignKey(
+    category = models.ManyToManyField(
         Category,
-        on_delete= models.CASCADE,
         related_name='products',
     )
     name = models.CharField(max_length=200)
