@@ -10,6 +10,7 @@ from services.custom_mixins import IsAdminUserMixin
 from services.bucket import bucket
 from . import tasks
 from products.models.products import Product, Category
+from orders.forms import CartAddForm
 
 
 class HomeView(View):
@@ -24,7 +25,8 @@ class HomeView(View):
 class ProductDetailView(View):
     def get(self, request, slug):
         product = get_object_or_404(Product, slug=slug)
-        return render(request, 'home/detail.html', {'product':product})
+        form = CartAddForm()
+        return render(request, 'home/detail.html', {'product':product, 'form': form})
 
 class BucketHomeView(IsAdminUserMixin, View):
 
