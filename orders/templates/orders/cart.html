@@ -37,4 +37,10 @@
     </table>
 
 
+    {% if cart %}
+        <a href="{% url 'orders:order_create' %}" class="btn btn-primary">
+            Create Order
+        </a>
+    {% endif %}
+
 {% endblock content %}

@@ -33,6 +33,9 @@
                     <a class="nav-link" href="{% url 'home:bucket' %}">Bucket</a>
                 </li>
             {% endif %}
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'orders:cart-view' %}">Cart {{ cart|length }}</a>
+            </li>
         </ul>
     </div>
 </nav>

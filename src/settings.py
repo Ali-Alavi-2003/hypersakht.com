@@ -71,6 +71,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'orders.context_processors.cart',
             ],
         },
     },
@@ -199,3 +200,8 @@ CELERY_BROKER_URL = (
     "@rabbitmq:5672//"
 )
 # =======================================================
+
+# Zarinpal Settings
+ZP_API_REQUEST = os.environ.get('ZP_API_REQUEST')
+ZP_API_VERIFY = os.environ.get('ZP_API_VERIFY')
+ZP_MERCHANT_ID = os.environ.get('ZP_MERCHANT_ID')
