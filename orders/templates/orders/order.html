@@ -31,5 +31,10 @@
     </table>
 
     <a href="{% url "orders:order_pay" order.id %}" class="btn btn-primary">Pay</a>
+    <form action="{% url 'orders:apply_coupon' order.id %}" method="post">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" value="Apply" class="btn btn-secondary">
+    </form>
 
 {% endblock content %}
